@@ -5,73 +5,297 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>마이링크 - LeeDohoun</title>
   <meta name="description" content="LeeDohoun의 마이링크 - 나만의 링크 페이지">
+  <meta name="theme-color" content="#5B5FC7">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="마이링크 - LeeDohoun">
   <meta property="og:description" content="나만의 링크 페이지">
-  <meta property="og:url" content="https://LeeDohoun.github.io/mylink/">
+  <meta property="og:url" content="https://leedohoun.github.io/mylink/">
   <meta property="og:image" content="https://github.com/LeeDohoun.png">
+  <link rel="icon" href="https://github.com/LeeDohoun.png?size=64">
+  <!-- 글꼴은 화면 표시를 막지 않도록 나중에 적용 (못 불러와도 기본 글꼴로 정상 표시) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <style>
     :root {
       --brand: #5B5FC7;
-      --bg: #f4f4fb;
-      --card: #ffffff;
+      --brand-2: #8B5CF6;
+      --accent: #5B5FC7;
+      --bg: #f5f4ff;
+      --card: rgba(255, 255, 255, .72);
+      --card-solid: #ffffff;
       --text: #1f2033;
       --muted: #6b6d85;
-      --line: #e3e3f0;
+      --line: rgba(31, 32, 51, .08);
+      --btn: rgba(255, 255, 255, .9);
+      --chip: rgba(91, 95, 199, .1);
+      --blob-opacity: .5;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #14151f;
-        --card: #1e2030;
+        --accent: #b4b6ff;
+        --bg: #0f1020;
+        --card: rgba(30, 32, 48, .72);
+        --card-solid: #1e2030;
         --text: #ececf6;
         --muted: #a2a4bd;
-        --line: #2d3045;
+        --line: rgba(255, 255, 255, .08);
+        --btn: rgba(255, 255, 255, .04);
+        --chip: rgba(139, 92, 246, .18);
+        --blob-opacity: .35;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 40px 16px;
+      font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      display: flex;
-      justify-content: center;
-      padding: 48px 16px;
     }
-    main { width: 100%; max-width: 420px; text-align: center; }
+
+    /* 배경에서 천천히 움직이는 색 번짐 */
+    .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+    .blob {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: var(--blob-opacity);
+      animation: float 18s ease-in-out infinite alternate;
+    }
+    .b1 { background: #5B5FC7; top: -120px; left: -100px; }
+    .b2 { background: #ec4899; bottom: -140px; right: -120px; animation-delay: -6s; }
+    .b3 { background: #38bdf8; top: 40%; left: 55%; width: 300px; height: 300px; animation-delay: -12s; }
+    @keyframes float {
+      to { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 24px 24px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px -24px rgba(91, 95, 199, .45);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .brand svg { width: 14px; height: 14px; }
+
+    .avatar-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 20px auto 0;
+    }
+    .avatar-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(#5B5FC7, #ec4899, #38bdf8, #5B5FC7);
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
     .avatar {
-      width: 96px; height: 96px; border-radius: 50%;
-      border: 3px solid var(--brand);
-      object-fit: cover; background: var(--card);
+      position: relative;
+      display: block;
+      width: 104px;
+      height: 104px;
+      margin: 4px;
+      border: 3px solid var(--card-solid);
+      border-radius: 50%;
+      background: var(--card-solid);
+      object-fit: cover;
     }
-    h1 { margin: 16px 0 4px; font-size: 1.5rem; }
-    .bio { margin: 0 0 32px; color: var(--muted); }
+
+    h1 { margin: 16px 0 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+    .bio {
+      display: inline-block;
+      margin: 10px 0 28px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--chip);
+      font-size: .9rem;
+    }
+
     .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .links a {
-      display: block; padding: 16px;
-      border-radius: 14px; border: 1px solid var(--line);
-      background: var(--card); color: var(--text);
-      text-decoration: none; font-weight: 600;
-      transition: transform .15s, border-color .15s, background .15s;
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px 12px 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--btn);
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
     }
-    .links a:hover { transform: translateY(-2px); border-color: var(--brand); }
-    .links a.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-    footer { margin-top: 40px; font-size: .85rem; color: var(--muted); }
-    footer b { color: var(--brand); }
+    .link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px -14px rgba(91, 95, 199, .6);
+    }
+    .link:focus-visible, .share:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 3px; }
+    .icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--chip);
+      color: var(--accent);
+    }
+    .icon svg { width: 20px; height: 20px; }
+    .label { flex: 1; text-align: left; }
+    .arrow { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .2s; }
+    .link:hover .arrow { transform: translateX(4px); }
+    .link.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+    }
+    .link.primary .icon { background: rgba(255, 255, 255, .18); color: #fff; }
+    .link.primary .arrow { color: rgba(255, 255, 255, .85); }
+
+    .share {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 10px 18px;
+      border: 1px dashed var(--muted);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color .2s, border-color .2s;
+    }
+    .share:hover { color: var(--accent); border-color: var(--accent); }
+    .share svg { width: 16px; height: 16px; }
+
+    footer { margin-top: 24px; font-size: .8rem; color: var(--muted); }
+    footer b { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #1f2033;
+      color: #fff;
+      font-size: .9rem;
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      transition: opacity .25s, transform .25s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <img class="avatar" src="https://github.com/LeeDohoun.png" alt="LeeDohoun 프로필 사진">
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <main class="card">
+    <p class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      MyLink
+    </p>
+
+    <div class="avatar-wrap">
+      <img class="avatar" src="https://github.com/LeeDohoun.png?size=208" alt="LeeDohoun 프로필 사진" width="104" height="104">
+    </div>
+
     <h1>LeeDohoun</h1>
     <p class="bio">바이브코딩 · 마이링크 프로젝트</p>
 
     <ul class="links">
-      <li><a class="primary" href="https://github.com/LeeDohoun" target="_blank" rel="noopener">GitHub 프로필</a></li>
-      <li><a href="https://github.com/LeeDohoun/mylink" target="_blank" rel="noopener">마이링크 소스코드</a></li>
+      <li>
+        <a class="link primary" href="https://github.com/LeeDohoun" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></span>
+          <span class="label">GitHub 프로필</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://github.com/LeeDohoun/mylink" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg></span>
+          <span class="label">마이링크 소스코드</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </li>
     </ul>
 
-    <footer><b>마이링크</b> · 나만의 링크 페이지</footer>
+    <button class="share" id="share" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      내 마이링크 공유하기
+    </button>
+
+    <footer>© 2026 LeeDohoun · Made with <b>마이링크</b></footer>
   </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      var url = 'https://leedohoun.github.io/mylink/';
+      var toast = document.getElementById('toast');
+      var timer;
+
+      function show(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+
+      // 휴대폰은 공유 창, PC는 주소 복사
+      document.getElementById('share').addEventListener('click', function () {
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+          navigator.share({ title: document.title, url: url }).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function () { show('링크를 복사했어요!'); }, function () { show(url); });
+        } else {
+          show(url);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
